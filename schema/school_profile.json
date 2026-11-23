@@ -1,7 +1,7 @@
 {
  "table": "school_profile",
  "grain": "one row per school_id",
- "rows": 494,
+ "rows": 495,
  "columns": [
   {
    "name": "school_id",
