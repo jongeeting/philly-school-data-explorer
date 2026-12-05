@@ -2,6 +2,17 @@
 
 Format follows [Keep a Changelog](https://keepachangelog.com/). Versions are for the data release; a column rename or removal is a major version with an entry here. School and building IDs are permanent and never reused.
 
+## [Unreleased]
+
+### Fixed
+
+- **Alternative programs no longer dropped.** Staging dropped every master-list row with an AUN Code but a blank PA Code, which is how the district lists most alternative and contracted programs from 2018-19 on: 167 school-years for 38 programs, 23 to 30 a year in 2019-20 to 2024-25. They are kept now (with no `state_key` crosswalk row for those years), so `school` has 448 schools (one new `school_id`, Early College Charter School, `ulcs` 3250) and `school_year_attr` 8,357 rows. The district did not omit its Alternate Schools in 2020-2025 (GAP-006 closed); 24 false listing gaps are gone. The restored years add 70 `level_change` events where the district's lists switch alternative programs between a grade band and "Transition/Overage School" (2022-23, 2023-24, 2025-26).
+- **School locations.** 57 school-years (13 schools, 2017-18 to 2025-26) had a `lat`/`lon` that belonged to a school's old building or to another school, because the district's lists keep the old GPS point after a street address changes. They are corrected by rows in `corrections/school_location.csv`, logged in `correction`, and the parcel and place links rebuilt from them. Kensington High School's 2026-27 point at the Meehan campus is correct (a temporary move).
+
+### Added
+
+- `school_year_attr.location_status` and `school_year_attr.correction_id`, and a validation check that fails when a school jumps onto a point another school held the year before.
+
 ## [0.2.0] - 2026-10-07
 
 Adds school finance, school budgets, staff by agency, place geographies, and the 2013 closure tables. Existing tables and columns are unchanged.

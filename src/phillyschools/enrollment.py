@@ -99,8 +99,8 @@ def to_count(value) -> tuple[float | None, str]:
 class SrcToUlcs:
     """SRC ID -> ULCS for a given year, from the identity crosswalk.
 
-    Some years' district lists omit programs (alternative schools were left off the 2020-2025
-    lists), so when the exact year is missing we fall back to the SRC ID's ULCS from other
+    Some years' district lists omit a program (Re-Engagement Center is not in the 2021-22
+    list), so when the exact year is missing we fall back to the SRC ID's ULCS from other
     years, but only if that SRC ID has only ever meant one ULCS.
     """
 

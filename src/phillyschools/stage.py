@@ -200,7 +200,9 @@ def stage_sdp_master_lists() -> pd.DataFrame:
     out["school_key"] = (out["aun"] + "-" + out["schl"]).where(
         out["aun"].notna() & out["schl"].notna()
     )
-    out = out[out["ulcs"].notna() & (out["schl"].notna() | out["aun"].isna())]
+    # Keep rows with an AUN but a blank PA Code: most 2019-2027 alternative programs are listed
+    # that way. They get a null school_key, so no state_key crosswalk row, but stay in identity.
+    out = out[out["ulcs"].notna()]
     out["year_closed_sy"] = pd.to_numeric(out["year_closed_sy"], errors="coerce").astype("Int64")
     out["year_opened"] = pd.to_numeric(out["year_opened"], errors="coerce").astype("Int64")
     out["year"] = out["year"].astype(int)

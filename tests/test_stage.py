@@ -1,7 +1,13 @@
 import pandas as pd
 import pytest
 
-from phillyschools.identity import STAGED_COLUMNS, build_identity, validate
+from phillyschools.identity import (
+    STAGED_COLUMNS,
+    build_identity,
+    load_registry,
+    read_location_corrections,
+    validate,
+)
 from phillyschools.stage import (
     LONGITUDINAL,
     bridge_nces,
@@ -114,7 +120,8 @@ def test_reported_closure_becomes_event_with_first_closed_year():
 def test_real_staging_spans_2002_to_latest_without_era_artifacts():
     d = stage_sdp_master_lists()
     assert d["year"].min() == 2002 and d["year"].nunique() == d["year"].max() - 2002 + 1
-    t = build_identity(d, EMPTY_REGISTRY)
+    # the real registry, so the reviewed location corrections find their school_ids
+    t = build_identity(d, load_registry(), read_location_corrections())
     assert validate(t) == []
     ev = t["school_event"]
     boundary = ev[(ev["sy"] == 2018) & ev["event_type"].isin(["governance_change", "level_change"])]
@@ -122,3 +129,27 @@ def test_real_staging_spans_2002_to_latest_without_era_artifacts():
         len(boundary) < 10
     )  # vocabulary is unified, so the 2017/2018 seam makes no wave of events
     assert (ev[ev["event_type"] == "closed"]["sy"] == 2014).sum() >= 25  # the 2013 closure round
+
+
+def test_blank_pa_code_rows_are_kept_without_state_key(monkeypatch):
+    from phillyschools import stage
+
+    base = {c: None for c in stage.OUT_COLUMNS if c != "school_key"}
+    keyed = {**base, "year": 2021, "aun": "126515001", "schl": "7000", "ulcs": "1000"}
+    blank = {**base, "year": 2021, "aun": "126515001", "schl": None, "ulcs": "3040"}
+    monkeypatch.setattr(stage, "stage_longitudinal", lambda: pd.DataFrame(columns=list(base)))
+    monkeypatch.setattr(stage, "stage_lists", lambda: pd.DataFrame([keyed, blank]))
+    d = stage_sdp_master_lists()
+    assert set(d["ulcs"]) == {"1000", "3040"}
+    assert pd.isna(d.set_index("ulcs").loc["3040", "school_key"])
+    t = build_identity(d, EMPTY_REGISTRY)
+    xw = t["school_id_xwalk"]
+    blank_id = t["school"].set_index("ulcs").loc["3040", "school_id"]
+    assert set(xw.loc[xw["school_id"] == blank_id, "id_type"]) == {"ulcs"}
+
+
+@pytest.mark.skipif(not LONGITUDINAL.exists(), reason="raw files not archived")
+def test_alternate_schools_listed_every_year():
+    d = stage_sdp_master_lists()
+    alt = d[d["category"].str.casefold().eq("alternate schools")].groupby("year").size()
+    assert (alt.loc[2018:] >= 20).all(), alt.to_dict()
