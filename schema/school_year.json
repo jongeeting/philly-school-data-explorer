@@ -1,7 +1,7 @@
 {
  "table": "school_year",
  "grain": "school_id x sy",
- "rows": 8573,
+ "rows": 8587,
  "columns": [
   {
    "name": "school_id",

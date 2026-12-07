@@ -2,7 +2,7 @@
 
 What is missing, why, and how we plan to close it. Generated from [sources/gaps.csv](../sources/gaps.csv); edit the CSV, then run `uv run psd gaps`.
 
-**62 unresolved** of 84 tracked (14 high priority).
+**61 unresolved** of 84 tracked (14 high priority).
 
 **Kinds of gap**
 
@@ -28,7 +28,7 @@ Owner: who can close it (`us`, `district`, `state`, `other`, or `owner decision`
 | GAP-007 | 24 alternative or contracted programs share state code 9999 (plus one with 0); continuation academies report under a host school's code *(state_key flagged shared_across_schools)* | `not-collected-by-district` | high | open | state | Mark state measures 'not separately measurable'; use district files where they exist |
 | GAP-078 | Final 2013 receiving schools for the closed schools: the press lists we have are the December 2012 proposal, which offered several choices per school and included schools later kept open *(Pairs with GAP-038)* | `not-in-any-list` | high | open | district | Obtain the March 7, 2013 SRC resolution and the district's reassignment lists; compare enrollment by residence before and after |
 | GAP-003 | 2017-18 master list (xlsx, different layout) not staged *(Staged 2026-10-04 from xlsx; header line breaks normalized)* | `not-yet-ingested` | medium | closed | us | Write a loader for its layout |
-| GAP-006 | District master lists omit most Alternate Schools in 2020-2025 (2 to 4 programs vs 25 to 28 in 2019 and 2026) *(Shown as listing-gap issues, never as closures)* | `not-collected-by-district` | medium | open | district | Ask the district why coverage changed; cross-check with enrollment files |
+| GAP-006 | District master lists omit most Alternate Schools in 2020-2025 (2 to 4 programs vs 25 to 28 in 2019 and 2026) *(2026-11-23: not a district omission. The lists include these programs every year but give them an AUN Code and no PA Code, and our staging filter dropped such rows. Restored (167 school-years, 38 programs, 2018-19 to 2026-27); listing gaps fell from 26 to 2)* | `not-yet-ingested` | medium | closed | us | Ask the district why coverage changed; cross-check with enrollment files |
 | GAP-008 | Unknown whether the district ever reassigns a retired ULCS code to a new school *(Minted school_id protects us either way)* | `unknown` | medium | open | district | Ask the district; add a check once the longitudinal list is staged |
 | GAP-009 | Closure and opening dates come only from list presence; real-world dates are not recorded *(Year Opened and Year Closed now reported (to 2016-17 via longitudinal list); mid-year dates still absent)* | `not-collected-by-district` | medium | open | district | Use Year Opened/Closed (longitudinal list) and Board resolutions |
 | GAP-038 | The SRC's March 7, 2013 school closure resolution PDF is not archived (Wayback 404); no minutes found for that meeting | `not-in-any-list` | medium | open | district | Ask the district; check news archives and APPS for copies |

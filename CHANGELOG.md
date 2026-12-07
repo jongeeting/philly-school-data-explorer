@@ -6,6 +6,15 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions are for
 
 ### Fixed
 
+- **Alternative programs restored to the school lists.** Staging dropped every master-list row with an AUN Code but no PA Code, which is how the district lists most alternative and contracted programs from 2018-19 on (and a few charter and district schools in single years). 167 school-years for 38 programs are back, 2018-19 to 2026-27. `school` gains 4 schools (3 already had IDs as enrollment placeholders; Early College Charter School of Philadelphia is new, `sch_00495`), `school_year_attr` 8,190 to 8,357 rows, and false "listing gap" issues fall from 26 to 2. The restored rows have a null `school_key`, so they add no `state_key` crosswalk rows; crosswalk spans that the gaps had split are merged (1,610 to 1,567 rows). GAP-006 is closed: the district did not omit these programs.
+- **More stale school locations.** 13 restored school-years carried old GPS points (Excel Middle Years Academy 2019-2025 on Strawberry Mansion High School's point, YES Philly 2020-2022 at 1231 N Broad St, Fortis 2023-2025 at 1952 E Allegheny Ave); `corrections/school_location.csv` now has 57 reviewed rows.
+- **Two duplicate parcel corrections removed.** The false listing gap had split the Juvenile Justice Services Center and Pennypack House School sites in two, so the same reviewed confirmation was recorded twice (`corr_parcel_021`/`023`, `022`/`024`). Each site now runs 2018-2027 as one site, confirmed by `corr_parcel_021` and `corr_parcel_022`; `023` and `024` are removed.
+- The building layer (`registry/building_id_registry.csv`, `building`, `school_building`) is not rebuilt in this change; that rebuild is reviewed separately.
+
+### Changed
+
+- `school_event` gains 83 events from the restored years, most of them `level_change` events in 2023, 2024 and 2026 where the lists switch alternative programs between a grade band and "Transition/Overage School" (list vocabulary, not a change to the program; see docs/IDENTITY.md).
+
 - **School locations.** 44 school-years (13 schools, 2017-18 to 2025-26) had a `lat`/`lon` that belonged to a school's old building or to another school, because the district's lists keep the old GPS point after a street address changes. They are corrected by rows in `corrections/school_location.csv`, logged in `correction`, and the parcel and place links rebuilt from them. Kensington High School's 2026-27 point at the Meehan campus is correct (a temporary move).
 
 ### Added
