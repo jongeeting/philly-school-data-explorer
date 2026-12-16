@@ -20,6 +20,10 @@ Not every measure covers every sector. District files leave charter schools blan
 | Facility condition index (FCI) (`fca_fci_pct`) | 2022 | 31% | 6% |  |
 | Overall school facility score (`fca_school_score_pct`) | 2022 | 30% | 1% |  |
 | Educational suitability score (`fca_suitability_score_pct`) | 2022 | 30% | 1% |  |
+| School Building score (facilities plan) (`fpp_building_quality_pct`) | 2026 | 96% |  |  |
+| Neighborhood Vulnerability (facilities plan) (`fpp_neighborhood_vulnerability`) | 2026 | 96% |  |  |
+| Program Alignment score (facilities plan) (`fpp_program_alignment_pct`) | 2026 | 96% |  |  |
+| Capacity/Utilization score (facilities plan) (`fpp_utilization_pct`) | 2025 | 98% |  |  |
 | Four-year graduation rate (`grad_rate_4yr`) | 2025 | 26% | 38% |  |
 | Five-year graduation rate (`grad_rate_5yr`) | 2025 | 26% | 38% |  |
 | Academic growth score, ELA/Literature (PVAAS) (`growth_score_ela`) | 2025 | 98% | 96% |  |

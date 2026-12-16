@@ -448,6 +448,35 @@ def cmd_build_nonpublic(a):
     print(f"  nonpublic_enrollment {len(df)} rows, {df['sy'].nunique()} years")
 
 
+def cmd_fetch_district_property(a):
+    from .district_property import fetch_district_property
+
+    fetch_district_property()
+    print("  archived City property and transfer query answers")
+
+
+def cmd_build_district_property(a):
+    from .district_property import write_district_property
+
+    t = write_district_property()
+    parcel, sale = t["district_parcel"], t["district_property_sale"]
+    print(
+        f"  district_parcel {len(parcel)} rows; by use: {parcel['parcel_use'].value_counts().to_dict()}"
+    )
+    print(f"  district_property_sale {len(sale)} deed documents")
+
+
+def cmd_build_facility_plan(a):
+    from .facility_plan import write_facility_plan
+
+    t = write_facility_plan()
+    plan = t["facility_plan_school"]
+    print(
+        f"  facility_plan_school {len(plan)} schools; school_metric__fpp {len(t['school_metric__fpp'])} rows"
+    )
+    print("  " + "; ".join(f"{k} {v}" for k, v in plan["recommendation"].value_counts().items()))
+
+
 def cmd_build_finance(a):
     t = build_finance()
     mart = write_finance(t)
@@ -670,6 +699,23 @@ def main():
         "build-nonpublic", help="private and nonpublic school enrollment by grade (PDE)"
     )
     s.set_defaults(fn=cmd_build_nonpublic)
+
+    s = sub.add_parser(
+        "fetch-district-property",
+        help="archive City property (OPA) and transfer (RTT) records naming the district",
+    )
+    s.set_defaults(fn=cmd_fetch_district_property)
+
+    s = sub.add_parser(
+        "build-district-property", help="district-owned parcels and district property sales"
+    )
+    s.set_defaults(fn=cmd_build_district_property)
+
+    s = sub.add_parser(
+        "build-facility-plan",
+        help="per-school recommendations and scores from the 2026 Facilities Master Plan",
+    )
+    s.set_defaults(fn=cmd_build_facility_plan)
 
     s = sub.add_parser("build-finance", help="state school finance tables from the AFR files")
     s.set_defaults(fn=cmd_build_finance)
