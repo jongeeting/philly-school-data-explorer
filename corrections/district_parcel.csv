@@ -1,0 +1,2 @@
+correction_id,opa_account,field,action,reason,evidence,corrected_on,corrected_by
+corr_dparcel_001,783766600,land_area_sf,withhold,"The City's record gives 207,694,080 square feet (4,768 acres, about 5% of the city's land) for one school parcel whose building is 111,198 square feet and market value $8.4 million; the next largest district parcel is 96 acres",raw/city_opa_properties/school_owners_20261216T134501Z.json,2026-12-16,claude
