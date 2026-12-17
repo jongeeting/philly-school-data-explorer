@@ -466,6 +466,26 @@ def cmd_build_district_property(a):
     print(f"  district_property_sale {len(sale)} deed documents")
 
 
+def cmd_build_closure_plan_2026(a):
+    from .closure_plan_2026 import write_closure_plan
+
+    t = write_closure_plan()
+    print(f"  closure_plan_2026_school {len(t)} schools: {t['role'].value_counts().to_dict()}")
+
+
+def cmd_fetch_district_li(a):
+    from .district_li import fetch_district_li
+
+    fetch_district_li()
+    print("  archived City permits and violations for district parcels")
+
+
+def cmd_build_district_li(a):
+    from .district_li import summary, write_district_li
+
+    print("  " + summary(write_district_li()))
+
+
 def cmd_build_facility_plan(a):
     from .facility_plan import write_facility_plan
 
@@ -710,6 +730,22 @@ def main():
         "build-district-property", help="district-owned parcels and district property sales"
     )
     s.set_defaults(fn=cmd_build_district_property)
+
+    s = sub.add_parser(
+        "build-closure-plan-2026",
+        help="fact sheets for the 2026 plan's closures and their receiving schools",
+    )
+    s.set_defaults(fn=cmd_build_closure_plan_2026)
+
+    s = sub.add_parser(
+        "fetch-district-li", help="archive City (L&I) permits and violations on district parcels"
+    )
+    s.set_defaults(fn=cmd_fetch_district_li)
+
+    s = sub.add_parser(
+        "build-district-li", help="permit and violation tables for district-owned parcels"
+    )
+    s.set_defaults(fn=cmd_build_district_li)
 
     s = sub.add_parser(
         "build-facility-plan",
