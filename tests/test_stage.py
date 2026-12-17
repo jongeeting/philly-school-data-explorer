@@ -10,9 +10,11 @@ from phillyschools.identity import (
 )
 from phillyschools.stage import (
     LONGITUDINAL,
+    OUT_COLUMNS,
     bridge_nces,
     canon_level,
     canon_text,
+    finish_master_lists,
     parse_year_closed,
     repair_nces,
     stage_sdp_master_lists,
@@ -129,3 +131,26 @@ def test_real_staging_spans_2002_to_latest_without_era_artifacts():
         len(boundary) < 10
     )  # vocabulary is unified, so the 2017/2018 seam makes no wave of events
     assert (ev[ev["event_type"] == "closed"]["sy"] == 2014).sum() >= 25  # the 2013 closure round
+
+
+def listed(**kw):
+    base = {c: None for c in OUT_COLUMNS}
+    base.update(year=2022, source_file="2021-2022 Master School List.csv")
+    base.update(kw)
+    return base
+
+
+def test_row_with_aun_but_no_pa_code_survives_staging():
+    d = pd.DataFrame(
+        [
+            listed(ulcs="3040", aun="126515001", schl=None, name="Excel Middle Years Academy"),
+            listed(ulcs="1010", aun="126515001", schl="1234", name="A District School"),
+            listed(ulcs="1020", aun=None, schl="5678", name="A Longitudinal Row"),
+            listed(ulcs=None, aun=None, schl=None, name=None),  # blank line in the source
+        ]
+    )
+    out = finish_master_lists(d).set_index("ulcs")
+    assert list(out.index) == ["1010", "1020", "3040"]
+    assert pd.isna(out.loc["3040", "school_key"])
+    assert out.loc["1010", "school_key"] == "126515001-1234"
+    assert pd.isna(out.loc["1020", "school_key"])

@@ -1,6 +1,6 @@
 # Validation report
 
-Generated 2026-10-22 by `uv run psd validate`. Hard checks fail the build; reconciliations compare independent sources and fail below a stated floor.
+Generated 2026-12-17 by `uv run psd validate`. Hard checks fail the build; reconciliations compare independent sources and fail below a stated floor.
 
 ## Hard checks
 
@@ -15,18 +15,18 @@ Generated 2026-10-22 by `uv run psd validate`. Hard checks fail the build; recon
 | sy is within 2000 to 2027 | pass | range 2010 to 2027 |
 | count measures are not negative | pass | 0 negative |
 | percent measures are between 0 and 100 | pass | 0 outside; [] |
-| school_year is unique by school and sy | pass | 8573 rows |
-| school_profile has one row per school | pass | 494 rows |
+| school_year is unique by school and sy | pass | 8587 rows |
+| school_profile has one row per school | pass | 495 rows |
 | marts cover every metric school | pass |  |
 | facility parts add up to site totals | pass | 0 sites differ by more than $1,000 |
 | enrollment grades add to the all-grades row (within 1%) | pass | grades/all = 0.9986 over 5145 school-years |
 | no school jumps onto another school's prior-year point | pass | 0 jumps |
-| every corrected school location has a row in correction | pass | 44 corrected school-years |
+| every corrected school location has a row in correction | pass | 57 corrected school-years |
 | building_id is unique | pass | 414 buildings |
 | every crosswalk key points at a building | pass | 896 keys |
 | no outside key maps to two buildings | pass |  |
 | school_building points at real schools and buildings | pass | 482 rows |
-| most listed schools have a building from the district list (95%) | pass | 324 of 324 |
+| most listed schools have a building from the district list (95%) | pass | 328 of 329 |
 | every latest asbestos report has a building | pass | 0 without |
 | every assessed building has a building_id | pass | 0 without |
 | the five spending functions add to total expenditures (within 0.5%, 99% of agency-years) | pass | 1.0000 of 7,422 agency-years |
@@ -58,7 +58,7 @@ Generated 2026-10-22 by `uv run psd validate`. Hard checks fail the build; recon
 | place units: 10 council districts, 66 wards, 22 police, 18 planning | pass | {} |
 | tract population allocated to council districts matches the tract total | pass | 1,603,794 people |
 | every located school falls in one unit of each place type | pass | 344 schools |
-| derived council district agrees with the district's list for 97%+ of schools | pass | 98.8% of 344 |
+| derived council district agrees with the district's list for 97%+ of schools | pass | 99.4% of 344 |
 | school budget group totals add to the scope subtotals | pass | 0 off |
 | school budget scope subtotals add to the school total | pass | 0 off |
 | school budget line items add to their group totals | pass | 0 of 5638 off |
@@ -84,9 +84,9 @@ Generated 2026-10-22 by `uv run psd validate`. Hard checks fail the build; recon
 
 | Status | Rows |
 | --- | --- |
-| reported | 687,024 |
+| reported | 687,894 |
 | suppressed | 185,727 |
-| not_reported | 76,898 |
+| not_reported | 76,900 |
 | not_applicable | 57,089 |
 | carried_forward | 14,444 |
 | waived | 7,200 |
@@ -116,6 +116,10 @@ Generated 2026-10-22 by `uv run psd validate`. Hard checks fail the build; recon
 | `fca_fci_pct` |  |  |  |  |  |  |  |  |  |  | 73 |  |  |  |  |  |
 | `fca_school_score_pct` |  |  |  |  |  |  |  |  |  |  | 67 |  |  |  |  |  |
 | `fca_suitability_score_pct` |  |  |  |  |  |  |  |  |  |  | 67 |  |  |  |  |  |
+| `fpp_building_quality_pct` |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 218 |  |
+| `fpp_neighborhood_vulnerability` |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 218 |  |
+| `fpp_program_alignment_pct` |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 218 |  |
+| `fpp_utilization_pct` |  |  |  |  |  |  |  |  |  |  |  |  |  | 216 |  |  |
 | `grad_rate_4yr` |  |  |  |  |  |  | 79 | 84 | 85 | 84 | 87 | 84 | 86 | 85 |  |  |
 | `grad_rate_5yr` |  |  |  |  |  |  | 73 | 82 | 83 | 83 | 83 | 86 | 84 | 85 |  |  |
 | `growth_score_ela` |  |  |  |  |  |  | 292 | 297 |  |  | 231 | 294 | 295 | 291 |  |  |

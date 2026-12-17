@@ -194,17 +194,28 @@ def stage_longitudinal() -> pd.DataFrame:
     )
 
 
-def stage_sdp_master_lists() -> pd.DataFrame:
-    out = pd.concat([stage_longitudinal(), stage_lists()], ignore_index=True)
-    out = bridge_nces(out)
+def finish_master_lists(out: pd.DataFrame) -> pd.DataFrame:
+    """Key, filter, and type the combined lists.
+
+    Every row with a ULCS code is kept. Rows with an AUN but no PA Code (how the district
+    lists most alternative and contracted programs from 2018-19 on, and a few schools in
+    single years) get a null school_key, so they add no state_key crosswalk row that year.
+    Rows with no ULCS are blank lines in the source files.
+    """
+    out = out.copy()
     out["school_key"] = (out["aun"] + "-" + out["schl"]).where(
         out["aun"].notna() & out["schl"].notna()
     )
-    out = out[out["ulcs"].notna() & (out["schl"].notna() | out["aun"].isna())]
+    out = out[out["ulcs"].notna()].copy()
     out["year_closed_sy"] = pd.to_numeric(out["year_closed_sy"], errors="coerce").astype("Int64")
     out["year_opened"] = pd.to_numeric(out["year_opened"], errors="coerce").astype("Int64")
     out["year"] = out["year"].astype(int)
     return out[OUT_COLUMNS].sort_values(["year", "ulcs"]).reset_index(drop=True)
+
+
+def stage_sdp_master_lists() -> pd.DataFrame:
+    out = pd.concat([stage_longitudinal(), stage_lists()], ignore_index=True)
+    return finish_master_lists(bridge_nces(out))
 
 
 def write_staging() -> pd.DataFrame:
