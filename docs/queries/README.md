@@ -14,6 +14,7 @@ release). Every file here is run by `tests/test_queries.py`, so these stay corre
 | `district_property_sales.sql` | What property has the School District sold, to whom, and for how much? |
 | `facility_plan_recommendations.sql` | What does the 2026 Facilities Master Plan recommend, and with what scores? |
 | `district_parcels_in_closure_plan.sql` | Which district-owned parcels hold schools the plan recommends closing? |
+| `district_parcel_permits_and_violations.sql` | What permits and code violations has the City recorded on district property, by year? |
 
 Rules for anything you build from these: read `status` before `value`; give the `sy` and the
 source; do not rank schools; never rebuild groups under 20 students by subtraction.
