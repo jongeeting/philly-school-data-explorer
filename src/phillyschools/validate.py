@@ -29,7 +29,7 @@ STATUSES = {
 }
 PERCENT_UNITS = {"percent"}
 # percent measures that can exceed 100 by design (system condition indexes, ratios)
-PERCENT_EXEMPT = {"fca_fci_pct"}
+PERCENT_EXEMPT = {"fca_fci_pct", "fpp_utilization_pct"}  # can exceed 100 by design
 
 
 def _check(name: str, ok: bool, detail: str, hard: bool = True) -> dict:

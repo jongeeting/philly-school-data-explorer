@@ -8,30 +8,30 @@ Open data gaps that someone at the district could close. Generated from [sources
    - Context: No building table yet; schools are linked to City parcels (OPA account) by location, but not to buildings
 3. **Does the district keep a history of canceled and late buses, or on-time performance by route? Could it be shared?** (GAP-021, high priority)
    - Context: Daily canceled or late bus list: no public history; capture started 2026-10-07 with psd snapshot-buses (needs a daily schedule)
-4. **Could the facilities planning dashboard data (condition, program alignment, utilization, vulnerability scores, and recommendations) be published as a downloadable file?** (GAP-022, high priority)
-   - Context: Facilities dashboard (scores for building condition, program alignment, utilization, neighborhood vulnerability, plus per-school recommendations) runs in a Qlik app with no export; scripted access is refused
-5. **Which operational data exist internally but are not published: work order completion, bus on-time history, substitute fill rates, IEP evaluation timeliness?** (GAP-024, high priority)
+4. **Which operational data exist internally but are not published: work order completion, bus on-time history, substitute fill rates, IEP evaluation timeliness?** (GAP-024, high priority)
    - Context: Maintenance work orders, bus on-time history, substitute fill rates, and IEP evaluation timeliness are not public
-6. **Would the district confirm in writing that a public, attributed, openly licensed compilation of its open data sets is permitted under its Terms of Use (or agree to a short data-sharing note)?** (GAP-028, high priority)
+5. **Would the district confirm in writing that a public, attributed, openly licensed compilation of its open data sets is permitted under its Terms of Use (or agree to a short data-sharing note)?** (GAP-028, high priority)
    - Context: District Terms of Use restrict copying and limit use to governmental, accountability, and evaluative purposes; OpenDataPhilly lists the license as unspecified
-7. **Have the minutes for the April 23 and April 30, 2026 Board meetings been approved and posted?** (GAP-037, high priority)
+6. **Have the minutes for the April 23 and April 30, 2026 Board meetings been approved and posted?** (GAP-037, high priority)
    - Context: Board minutes for the April 23 and April 30, 2026 meetings (the facilities plan vote) are not posted; the May 28 approval item has no attachment
-8. **Can out-of-school suspension counts be published by disability (IEP) and English learner status, like the race and gender breakdowns?** (GAP-055, high priority)
+7. **Can out-of-school suspension counts be published by disability (IEP) and English learner status, like the race and gender breakdowns?** (GAP-055, high priority)
    - Context: District suspension data has no disability (IEP) or English learner groups, so the paired 'suspension disparities by race and disability' release cannot be built from public files
-9. **Can the district share its building inventory with building IDs, addresses, OPA numbers, and which school programs occupy each building?** (GAP-067, high priority)
+8. **Can the district share its building inventory with building IDs, addresses, OPA numbers, and which school programs occupy each building?** (GAP-067, high priority)
    - Context: No building-level list from the district: which structures it owns or uses, their addresses, and which schools occupy each; buildings here are inferred from school lists and environmental and assessment records
-10. **How are student withdrawals and re-enrollments recorded around the October 1 count, and were past years' counts affected by late re-enrollments or by withdrawals that were not processed?** (GAP-069, high priority)
+9. **How are student withdrawals and re-enrollments recorded around the October 1 count, and were past years' counts affected by late re-enrollments or by withdrawals that were not processed?** (GAP-069, high priority)
    - Context: The October 1 enrollment count may include students re-enrolled just before the state funding deadline who had left earlier (Inquirer, 2026-10-06: about 720 re-added, about 2,000 improper withdrawals acknowledged); how withdrawals and re-enrollments are recorded is not published
-11. **Can the district share school-level budget allotments, position counts, and actual spending by school and fiscal year as a data file?** (GAP-070, high priority)
+10. **Can the district share school-level budget allotments, position counts, and actual spending by school and fiscal year as a data file?** (GAP-070, high priority)
    - Context: School-level budgets: allotment detail, purchase summaries, and position lines for FY16 to FY27 are loaded from the district's School Budgets tool; actual spending by school (versus budgets) is not published
-12. **Can the district share the final school-by-school receiving assignments for the 2013 closures, and the SRC resolution of March 7, 2013?** (GAP-078, high priority)
+11. **Can the district share the final school-by-school receiving assignments for the 2013 closures, and the SRC resolution of March 7, 2013?** (GAP-078, high priority)
    - Context: Final 2013 receiving schools for the closed schools: the press lists we have are the December 2012 proposal, which offered several choices per school and included schools later kept open
-13. **Has the district ever reassigned a retired ULCS code to a new school?** (GAP-008, medium priority)
+12. **Has the district ever reassigned a retired ULCS code to a new school?** (GAP-008, medium priority)
    - Context: Unknown whether the district ever reassigns a retired ULCS code to a new school
-14. **Is there a list of school opening and closing dates (or Board resolution dates) beyond the Year Opened / Year Closed fields?** (GAP-009, medium priority)
+13. **Is there a list of school opening and closing dates (or Board resolution dates) beyond the Year Opened / Year Closed fields?** (GAP-009, medium priority)
    - Context: Closure and opening dates come only from list presence; real-world dates are not recorded
-15. **What changed in the August 2025 repost of the 2014-15 to 2018-19 enrollment files, beyond the new suppression rules?** (GAP-020, medium priority)
+14. **What changed in the August 2025 repost of the 2014-15 to 2018-19 enrollment files, beyond the new suppression rules?** (GAP-020, medium priority)
    - Context: Student groups under 20 are suppressed at source; enrollment files for 2014-15 to 2018-19 were reposted Aug 2025 under new suppression rules
+15. **Could the facilities planning dashboard data (condition, program alignment, utilization, vulnerability scores, and recommendations) be published as a downloadable file?** (GAP-022, medium priority)
+   - Context: Facilities dashboard (scores for building condition, program alignment, utilization, neighborhood vulnerability, plus per-school recommendations) runs in a Qlik app with no export; scripted access is refused
 16. **When will staff vacancies, the SPOTlight scorecard, and Pre-K sites be refreshed?** (GAP-025, medium priority)
    - Context: Staff vacancies (due Aug 2025), SPOTlight scorecard (due spring 2025), and Pre-K sites (due spring 2026) are past the district's promised refresh dates
 17. **Are the Goals and Guardrails progress figures available as data rather than PDFs?** (GAP-026, medium priority)
@@ -58,21 +58,23 @@ Open data gaps that someone at the district could close. Generated from [sources
    - Context: Catchment retention (flow) file has no grade or school level: it does not say which grades a student is in or whether they count toward their elementary, middle, or high catchment, so flows cannot be cut to a grade band (for example grades 7-12) and K-8 and 6-12 schools have to be split by rule
 28. **How many students hold SEPTA student passes, by school, sector, and grade, and what share ride in a typical month?** (GAP-083, medium priority)
    - Context: No student transit pass data: how many students get SEPTA student passes, by school, sector (district, charter, non-public), and grade, and how often they ride, is not published
-29. **Do alternative and contracted programs have NCES codes? About 25 per year have none in the master lists.** (GAP-004, low priority)
+29. **Which district buildings are leased or licensed to other organizations, to whom, on what terms, and since when?** (GAP-086, medium priority)
+   - Context: Leases and use agreements for district buildings (to charter operators, the City, nonprofits) are not in any public dataset we hold; the City's deed records show sales, not leases
+30. **Do alternative and contracted programs have NCES codes? About 25 per year have none in the master lists.** (GAP-004, low priority)
    - Context: NCES codes lost to scientific notation in CSV lists were repaired from xlsx where available or bridged from adjacent years; remaining blanks (about 25 per year in 2018, 2019, 2026, 2027) are programs with no NCES code in the source
-30. **About 39 school-years in the master lists have no SRC School ID. Is that expected for those programs?** (GAP-005, low priority)
+31. **About 39 school-years in the master lists have no SRC School ID. Is that expected for those programs?** (GAP-005, low priority)
    - Context: Missing SRC school IDs (39 staged rows)
-31. **Could Board meeting recordings be made downloadable or captioned, or shared for transcription?** (GAP-039, low priority)
+32. **Could Board meeting recordings be made downloadable or captioned, or shared for transcription?** (GAP-039, low priority)
    - Context: Board meeting video has no transcripts or captions and cannot be downloaded
-32. **Is there a complete list of Board and SRC meeting videos (about 28 are not reachable from the player's listings)?** (GAP-042, low priority)
+33. **Is there a complete list of Board and SRC meeting videos (about 28 are not reachable from the player's listings)?** (GAP-042, low priority)
    - Context: 28 of 320 videos on the district TelVue player are not reachable from its listing pages (playlists show at most 50, no pagination); most are SRC meetings
-33. **What was the ULCS code for Ombudsman South Transition (SRC 848, 2010-12)?** (GAP-045, low priority)
+34. **What was the ULCS code for Ombudsman South Transition (SRC 848, 2010-12)?** (GAP-045, low priority)
    - Context: Ombudsman South Transition (2010-11 and 2011-12) has an SRC school ID that maps to no ULCS code, so its enrollment is unassigned
-34. **Is there a crosswalk between the serious incident types used through 2015-16 and the categories used from 2016-17?** (GAP-057, low priority)
+35. **Is there a crosswalk between the serious incident types used through 2015-16 and the categories used from 2016-17?** (GAP-057, low priority)
    - Context: Serious incident categories changed in 2016-17 (fine-grained types before, grouped categories after); no published crosswalk between the schemes
-35. **Was the 2011-12 CRDC submission complete for students with disabilities and English learners? It shows almost no repeat suspensions for IDEA students.** (GAP-061, low priority)
+36. **Was the 2011-12 CRDC submission complete for students with disabilities and English learners? It shows almost no repeat suspensions for IDEA students.** (GAP-061, low priority)
    - Context: CRDC 2011-12 discipline counts for students with disabilities and English learners look under-reported (almost no repeat suspensions reported for IDEA students; IDEA suspension rate equals the non-disabled rate, unlike every later year)
-36. **Where are drinking water lead results for charter schools after 2019?** (GAP-063, low priority)
+37. **Where are drinking water lead results for charter schools after 2019?** (GAP-063, low priority)
    - Context: Two 2019 water reports cover many charter schools in one table (Mastery, Renaissance charters) and are not read; charter water testing after 2019 is not in the district's folders
-37. **Do 2023-2026 AHERA reports exist for the buildings whose latest posted report is from 2016 or 2019?** (GAP-065, low priority)
+38. **Do 2023-2026 AHERA reports exist for the buildings whose latest posted report is from 2016 or 2019?** (GAP-065, low priority)
    - Context: AHERA reports before 2023 use an older layout; the latest report for 18 buildings is from 2016 or 2019, and 6 reports could not be read

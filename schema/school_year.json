@@ -209,6 +209,46 @@
    "source_key": "sdp_facility_condition"
   },
   {
+   "name": "fpp_building_quality_pct",
+   "type": "float64",
+   "description": "School Building score (facilities plan). The district's score for the overall quality, safety, and functionality of the buildings on the school's site(s).",
+   "unit": "percent",
+   "denominator": NaN,
+   "usage_notes": "Higher is better. District bands: Unsatisfactory under 45, Poor 45-55, Fair 55-70, Good 70-80, Excellent 82 and up (as observed in the plan). District schools only. A different instrument from the 2020 Parsons FCA (fca_*), so do not compare the two.",
+   "breaks": "One value per school from the February 2026 Facilities Master Plan; sy is the plan's school year. The district does not publish the formula's inputs.",
+   "source_key": "sdp_facilities_master_plan"
+  },
+  {
+   "name": "fpp_neighborhood_vulnerability",
+   "type": "float64",
+   "description": "Neighborhood Vulnerability (facilities plan). The district's 1 to 5 rating of social vulnerability around the school's site(s), from the CDC Social Vulnerability Index and past school closures nearby.",
+   "unit": "score 1-5",
+   "denominator": NaN,
+   "usage_notes": "1 Very Low Risk to 5 Very High Risk. A rating of the neighborhood, not the school. Not for ranking schools.",
+   "breaks": "One value per school from the February 2026 Facilities Master Plan; sy is the plan's school year.",
+   "source_key": "sdp_facilities_master_plan"
+  },
+  {
+   "name": "fpp_program_alignment_pct",
+   "type": "float64",
+   "description": "Program Alignment score (facilities plan). The district's score for whether the school's site has appropriate spaces for PreK, CTE, PE, special courses (world language, Algebra II, AP), arts, and special education.",
+   "unit": "percent",
+   "denominator": NaN,
+   "usage_notes": "Higher is better. Measures spaces, not whether courses are offered. District schools only.",
+   "breaks": "One value per school from the February 2026 Facilities Master Plan; sy is the plan's school year.",
+   "source_key": "sdp_facilities_master_plan"
+  },
+  {
+   "name": "fpp_utilization_pct",
+   "type": "float64",
+   "description": "Capacity/Utilization score (facilities plan). Students enrolled at the school's site(s), plus allotted PreK seats, divided by the site capacity the district assigns.",
+   "unit": "percent",
+   "denominator": "site capacity (district figure; not published by school)",
+   "usage_notes": "Over 100 means more students than capacity. District bands: Severely Underutilized under 50, Moderately Underutilized 50-75, Adequate 75-100, Moderately Overcrowded 100-105, Severely Overcrowded over 105 (as observed). Capacity itself is not published, so seats cannot be summed from this. Missing (a dash in the plan) for Philadelphia Virtual Academy and Vaux High School.",
+   "breaks": "From the February 2026 Facilities Master Plan; based on the October 1, 2024 enrollment count, so sy is 2025.",
+   "source_key": "sdp_facilities_master_plan"
+  },
+  {
    "name": "grad_rate_4yr",
    "type": "float64",
    "description": "Four-year graduation rate. Share of the cohort that graduated within four years.",

@@ -1,6 +1,6 @@
 # Validation report
 
-Generated 2026-11-23 by `uv run psd validate`. Hard checks fail the build; reconciliations compare independent sources and fail below a stated floor.
+Generated 2026-12-17 by `uv run psd validate`. Hard checks fail the build; reconciliations compare independent sources and fail below a stated floor.
 
 ## Hard checks
 
@@ -57,8 +57,8 @@ Generated 2026-11-23 by `uv run psd validate`. Hard checks fail the build; recon
 | the 2013 closure registry lists 23 schools, all in the school table | pass | 23 rows |
 | place units: 10 council districts, 66 wards, 22 police, 18 planning | pass | {} |
 | tract population allocated to council districts matches the tract total | pass | 1,603,794 people |
-| every located school falls in one unit of each place type | pass | 348 schools |
-| derived council district agrees with the district's list for 97%+ of schools | pass | 99.4% of 348 |
+| every located school falls in one unit of each place type | pass | 344 schools |
+| derived council district agrees with the district's list for 97%+ of schools | pass | 99.4% of 344 |
 | school budget group totals add to the scope subtotals | pass | 0 off |
 | school budget scope subtotals add to the school total | pass | 0 off |
 | school budget line items add to their group totals | pass | 0 of 5638 off |
@@ -84,9 +84,9 @@ Generated 2026-11-23 by `uv run psd validate`. Hard checks fail the build; recon
 
 | Status | Rows |
 | --- | --- |
-| reported | 687,024 |
+| reported | 687,894 |
 | suppressed | 185,727 |
-| not_reported | 76,898 |
+| not_reported | 76,900 |
 | not_applicable | 57,089 |
 | carried_forward | 14,444 |
 | waived | 7,200 |
@@ -116,6 +116,10 @@ Generated 2026-11-23 by `uv run psd validate`. Hard checks fail the build; recon
 | `fca_fci_pct` |  |  |  |  |  |  |  |  |  |  | 73 |  |  |  |  |  |
 | `fca_school_score_pct` |  |  |  |  |  |  |  |  |  |  | 67 |  |  |  |  |  |
 | `fca_suitability_score_pct` |  |  |  |  |  |  |  |  |  |  | 67 |  |  |  |  |  |
+| `fpp_building_quality_pct` |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 218 |  |
+| `fpp_neighborhood_vulnerability` |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 218 |  |
+| `fpp_program_alignment_pct` |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 218 |  |
+| `fpp_utilization_pct` |  |  |  |  |  |  |  |  |  |  |  |  |  | 216 |  |  |
 | `grad_rate_4yr` |  |  |  |  |  |  | 79 | 84 | 85 | 84 | 87 | 84 | 86 | 85 |  |  |
 | `grad_rate_5yr` |  |  |  |  |  |  | 73 | 82 | 83 | 83 | 83 | 86 | 84 | 85 |  |  |
 | `growth_score_ela` |  |  |  |  |  |  | 292 | 297 |  |  | 231 | 294 | 295 | 291 |  |  |
