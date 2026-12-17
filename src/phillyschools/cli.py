@@ -466,6 +466,19 @@ def cmd_build_district_property(a):
     print(f"  district_property_sale {len(sale)} deed documents")
 
 
+def cmd_fetch_closed_2013(a):
+    from .closed_2013 import fetch_closed_2013
+
+    fetch_closed_2013()
+
+
+def cmd_build_closed_2013(a):
+    from .closed_2013 import write_closed_2013
+
+    t = write_closed_2013()
+    print(f"  closed_2013_building {len(t)} schools: {t['outcome'].value_counts().to_dict()}")
+
+
 def cmd_build_closure_plan_2026(a):
     from .closure_plan_2026 import write_closure_plan
 
@@ -730,6 +743,16 @@ def main():
         "build-district-property", help="district-owned parcels and district property sales"
     )
     s.set_defaults(fn=cmd_build_district_property)
+
+    s = sub.add_parser(
+        "fetch-closed-2013",
+        help="archive federal 2012-13 addresses and City records for the 2013 closed buildings",
+    )
+    s.set_defaults(fn=cmd_fetch_closed_2013)
+    s = sub.add_parser(
+        "build-closed-2013", help="what became of the buildings of the schools closed in 2013"
+    )
+    s.set_defaults(fn=cmd_build_closed_2013)
 
     s = sub.add_parser(
         "build-closure-plan-2026",

@@ -78,3 +78,5 @@ Open data gaps that someone at the district could close. Generated from [sources
    - Context: Two 2019 water reports cover many charter schools in one table (Mastery, Renaissance charters) and are not read; charter water testing after 2019 is not in the district's folders
 38. **Do 2023-2026 AHERA reports exist for the buildings whose latest posted report is from 2016 or 2019?** (GAP-065, low priority)
    - Context: AHERA reports before 2023 use an older layout; the latest report for 18 buildings is from 2016 or 2019, and 6 reports could not be read
+39. **Which buildings has the district leased from other owners for its schools since 2010, at what rent, and for which schools?** (GAP-088, low priority)
+   - Context: Space the district leased from others for its own schools is not in any public dataset; Sheridan West Academy (closed 2013, 3807 N Broad St) sat on parcels no deed shows the district owning

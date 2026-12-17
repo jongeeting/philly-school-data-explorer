@@ -2,7 +2,7 @@
 
 What is missing, why, and how we plan to close it. Generated from [sources/gaps.csv](../sources/gaps.csv); edit the CSV, then run `uv run psd gaps`.
 
-**64 unresolved** of 87 tracked (13 high priority).
+**65 unresolved** of 88 tracked (13 high priority).
 
 **Kinds of gap**
 
@@ -56,6 +56,7 @@ Owner: who can close it (`us`, `district`, `state`, `other`, or `owner decision`
 | GAP-053 | ACS rollups to catchments, zones, and neighborhoods have no margins of error *(MOEs, CV, and reliability added 2026-10-04 (Census approximation formulas; median income average has no MOE))* | `not-yet-ingested` | low | closed | us | Approximate rollup MOEs from tract MOEs (Census root-sum-of-squares method) |
 | GAP-077 | The 100 schools without a known location (so no school_place or place_* values) are all historical: none is in the latest district list, and no list we hold gives them coordinates; every currently listed school is placed *(Checked 2026-10-06: school_year_attr coordinates do not cover them either)* | `not-yet-ingested` | low | open | us | Geocode from old addresses if a source has them (2013 closures: the Facilities Master Plan or press lists); otherwise leave empty |
 | GAP-080 | Five 2013 closures have no neighborhood catchment (Bok, Carroll, Douglas, Communications Technology, Sheridan West), so the observed closure flows do not cover them | `not-in-any-list` | low | open | district | Use enrollment by residence from the district if available; admission-based high schools have no catchment |
+| GAP-088 | Space the district leased from others for its own schools is not in any public dataset; Sheridan West Academy (closed 2013, 3807 N Broad St) sat on parcels no deed shows the district owning *(core/closed_2013_building)* | `not-in-any-list` | low | open | district | Ask the district for its leases as tenant since 2010 |
 
 ## Measures and facts
 

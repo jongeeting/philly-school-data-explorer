@@ -1,0 +1,24 @@
+school_id,closed_name,closed_after_sy,ncessch,address_2012,lat_2012,lon_2012,opa_accounts,district_deed_ids,note
+sch_00351,Alexander Wilson Elementary,2013,421899003775,1300 S 46th St,39.94415,-75.208898,881619850,52939337,The federal point falls on the Woodland Ave parcel; the 2015 district deed for it is the Wilson sale.
+sch_00398,Anna B. Pratt Elementary,2013,421899006540,2200 N 22nd St,39.988689,-75.169724,785727200,,
+sch_00343,Anna H. Shaw Middle,2013,421899003826,5400 Warrington Ave,39.941635,-75.226821,783576000,52788183,
+sch_00420,Charles Carroll High,2013,421899004728,2700 E Auburn St,39.979321,-75.110329,881000205; 881000206; 251000019,53215343,The district's 2017 deed covered several Salmon St and Cambria St lots; the site has since been split and renumbered.
+sch_00340,Communications Technology High,2013,421899000767,8110 Lyons Ave,39.89865,-75.245868,783804600,,
+sch_00354,Edward Bok Technical High,2013,421899003840,1901 S 9th St,39.92521,-75.160071,883000037,52940418,"The building is now divided into condominium units; this account is one of them, so its value is not the building's."
+sch_00417,Fairhill Elementary,2013,421899005039,601 W Somerset St,39.994341,-75.142194,785556400,,
+sch_00364,General John F. Reynolds Elementary,2013,421899003632,1429 N 24th St,39.977779,-75.174349,886000240,52984110,The district's deed covered this parcel and 2601-31 N 28th St.
+sch_00345,George Pepper Middle,2013,421899006821,2901 S 84th St,39.896505,-75.246914,783805401,,
+sch_00366,George Washington Elementary,2013,421899003659,1198 S 5th St,39.933944,-75.152986,781486600,,Washington merged with Vare in this building in 2013 (Vare-Washington).
+sch_00424,Germantown High,2013,421899003852,40 E High St,40.03996,-75.17661,881001176,53215341,"The district's 2017 deed covered the school and neighboring lots on Germantown Ave, Baynton St and E Haines St."
+sch_00401,John G. Whittier Elementary,2013,421899003681,3001 N 27th St,40.002496,-75.173764,784062800,53877610,
+sch_00431,John L. Kinsey Elementary,2013,421899003715,6501 Limekiln Pike,40.053395,-75.152467,784226200,,
+sch_00418,Joseph C. Ferguson Elementary,2013,421899003690,2000 N 7th St,39.982016,-75.14641,781551800,,
+sch_00352,Joseph Leidy Elementary,2013,421899003671,1301 Belmont Ave,39.975187,-75.212323,783042200,52870632,
+sch_00402,Leslie P. Hill Elementary,2013,421899003806,3133 Ridge Ave,39.99074,-75.184021,784374200,,Leslie P. Hill shared 3133 Ridge Ave with Strawberry Mansion High School.
+sch_00396,Robert E. Lamberton High,2013,421899003670,7501 Woodbine Ave,39.97572,-75.267051,783600400,,Lamberton High merged into the Lamberton K-8 school in the same building.
+sch_00430,Robert Fulton Elementary,2013,421899003791,60 E Haines St,40.03954,-75.175201,784180600,53215339,"The district's deed covered four parcels on E Haines St and E Rittenhouse St; its document date reads 2015 but it was recorded in May 2017, with the other 2017 sales."
+sch_00358,Roberts Vaux Promise Academy,2013,421899003834,2300 W Master St,39.97628,-75.174251,782322400,53216849,
+sch_00423,Sheridan West Academy,2013,421899000822,3807 N Broad St,40.010985,-75.150788,,,"No district-owned parcel found. The parcels at 3801-19 N Broad St have belonged to churches since at least 2004 and no deed shows the district as owner, so the school may have leased space."
+sch_00415,Stephen A. Douglas High,2013,421899003787,2700 E Huntingdon St,39.97644,-75.116933,786215600,52791570,
+sch_00341,University City High,2013,421899006523,3601 Filbert St,39.957584,-75.195012,773592100; 773592200,52794322,Drexel bought the site in 2014 and split it; the new Powel and Science Leadership Academy Middle building stands on part of it.
+sch_00365,Walter G. Smith Elementary,2013,421899003634,1900 Wharton St,39.934769,-75.175981,773212900,53215192; 53215191,"The district sold the school and a lot at 1334 S 19th St (for townhomes) the same week in 2017; a second deed for the school, same parties and price, was recorded in August 2017."
